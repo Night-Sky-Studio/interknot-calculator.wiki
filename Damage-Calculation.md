@@ -1,18 +1,16 @@
-# Damage Calculation
-
-## Disclaimer
+# Disclaimer
 Before we start, I need to set some things straight. I **NEVER** claimed, nor am I going to claim that this calculator is 100% accurate. It is not and never will be; it's not a simulator. You can create a simulator that will be based on this, but keep in mind the `GPL-3.0` license.
 
-## Formulas
+# Formulas
 At the base of this entire project lays [this document](https://docs.google.com/document/d/e/2PACX-1vSo82Ac3HqdI_G5_BoAqYJToK6LX4FGLPJxjPZEbhMQ-wSyFyxDFl1dr8i5czcCLJmYwxWfsXkCXN6v/pub).
 This document contains the damage and daze formula and how they are being calculated. These formulas are implemented as `GetStandardDamage()`, `GetStandardDaze()` and `GetAnomalyDamage()` functions in the `Calculator` class.
 
-## Stats
+# Stats
 All stats are divided into **Conditional** and **Unconditional** stats.
 - **Conditional** stats are stats that require something more complex than adding two numbers together. These include various passives, team buffs, enemy debuffs (resistance shreds), etc. Require thorough character skill-kit research. These cannot be shown on Character Cards in both Enka and Inter-Knot as neither have access to any data about those stats.
 - **Unconditional** stats are stats that can be *calculated on the fly*. These include things like base stats, weapon main and secondary stat, drive disc stats, drive discs 2pc set, etc. These are the stats that both Enka and Inter-Knot can calculate and display.
 
-## Preparing the calculation
+# Preparing the calculation
 Calculator receives the following information when requested a calculation:
 - `characterId` - The ID of the character
 - `weaponId` - The ID of the weapon
@@ -21,7 +19,7 @@ Calculator receives the following information when requested a calculation:
 - `stunBonus` - Enemy Stun Bonus Multiplier
 - `rotation` - A string list of actions that character takes
 
-## Characters
+# Characters
 What is taken into account:
 - Currently Equipped Drive Discs
 
@@ -37,10 +35,10 @@ All S-rank characters are assumed to be of **Mindscape Level 0** (`M0`), A-rank 
 
 **Mindscape levels other than M0 are not currently supported for S-rank characters AT ALL!**
 
-## Weapons
+# Weapons
 All S-rank weapons are assumed to be of **Upgrade Level 1** (`P1`), A-rank weapons are assumed to be at **Upgrade Level 5** (`P5`) with no exceptions.
 
-## Order or calculation
+# Order or calculation
 1)  Agent with base stats initialized
 2)  All unconditional stats are collected:
     - Weapon main and secondary stats
@@ -66,12 +64,12 @@ All S-rank weapons are assumed to be of **Upgrade Level 1** (`P1`), A-rank weapo
     
     Rotation actions have NO EFFECT on each other. This means that all passives that rely on previous actions or anomaly triggers are either ignored completely or apply only partially (ex. Ellen's signature weapon ("*Deep Sea Visitor*") passive ("*Lord of Seas*") gives additional `10% CRIT Rate` for 15s only after an enemy has been attacked with a `Dash` attack - this part of the passive is ignored). More about those you can find in each implemented [character]() and [weapon]() individually.
 
-## Example stats collection
+# Example stats collection
 This shows how calculator collects its final stats using Miyabi with signature weapon (*Hailstorm Shrine*) and drive discs of user [LilyStilson (1500438496)](https://interknot.space/user/1500438496?openedId=1091).
 
-### Unconditional stats
+## Unconditional stats
 
-#### Base stats
+### Base stats
 Character `Lv. 60`, Mindscape `Lv. 0`, Core Skill `Lv. 7`, Talents `Lv. 12`
 - Hp: `7673`
 - Def: `606`
@@ -83,12 +81,12 @@ Character `Lv. 60`, Mindscape `Lv. 0`, Core Skill `Lv. 7`, Talents `Lv. 12`
 - AnomalyProficiency: `238`
 - EnergyRegen: `1.2`
 
-#### Weapon stats
+### Weapon stats
 *Hailstorm Shrine* (P1) `Lv. 60`
 - Atk: `743`
 - CritRate: `24%`
 
-#### Drive discs stats
+### Drive discs stats
 *Woodpecker Electro*: `2pc`. *Branch&Blade Song*: `4pc`
 - HpRatio: `15%`
 - Hp: `2200 + 448`
@@ -102,7 +100,7 @@ Character `Lv. 60`, Mindscape `Lv. 0`, Core Skill `Lv. 7`, Talents `Lv. 12`
 - AnomalyProficiency: `27`
 - Ice DMG Bonus: `30%`
 
-#### Combined unconditional stats
+### Combined unconditional stats
 - Hp: `7673 * (1 + 0.15) + (2200 + 448) = 11471.95`
 - Def: `606 * (1 + 0.144) + (184 + 30) = 907.264`
 - Atk: `(880 + 743) * (1 + 0.3 + 0.09) + (316 + 95) = 2666.97`
@@ -115,19 +113,19 @@ Character `Lv. 60`, Mindscape `Lv. 0`, Core Skill `Lv. 7`, Talents `Lv. 12`
 - Pen: `9`
 - Ice DMG Bonus: `30%`
 
-### Conditional stats
-#### Weapon passive
+## Conditional stats
+### Weapon passive
 - CritDamage: `50%`
 - Ice DMG Bonus: `40%`
 
-#### Drive disc 4pc set passive
+### Drive disc 4pc set passive
 - CritDamage: `30%`
 - CritRate: `12%`
 
-#### Character passive
+### Character passive
 - Ice DMG Bonus: `30%`
 
-### Combined (final) stats
+## Combined (final) stats
 - Hp: `11471.95`
 - Def: `907.264`
 - Atk: `2666.97`
