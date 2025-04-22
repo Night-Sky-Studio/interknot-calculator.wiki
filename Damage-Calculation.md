@@ -213,7 +213,7 @@ Let's calculate the damage dealt by the Miyabi's action - `shimotsuki 3` using t
     - DamageTakenMultiplier = `1`
     - StunMultiplier = `1.5` (burst rotation on stunned enemy)
 
-    Result: `114220.99116 * 2.6 * 3.057 * 0.45684695051783658 * 1.3 = 808760.72487024`
+    Result: `114220.99116 * 2.6 * 3.057 * 0.45684695051783658 * 1.3 * 1 * 1.5 = 808760.72487024`
 
 Which corresponds with the number from the calculator:
 ![Example Damage Calculation](ExampleDmg.png)
