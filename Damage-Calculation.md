@@ -59,7 +59,7 @@ All S-rank weapons are assumed to be of **Upgrade Level 1** (`P1`), A-rank weapo
     These stats are the stats shown in the *Final Calculated Stats* section of Leaderboard table.
 4)  Each action in the rotation is calculated.
 
-    All agent actions have specific tags assigned to them. Some unconditional stats only apply to specific action types. (ex. Zhu Yuan's signature weapon ("*Riot Suppressor Mark VI*") passive ("*Security Patrol*") gives `35% DMG Bonus` to `Special` and `ExSpecial` attacks only).
+    All agent actions have specific tags assigned to them. Some conditional stats only apply to specific action types. (ex. Zhu Yuan's signature weapon ("*Riot Suppressor Mark VI*") passive ("*Security Patrol*") gives `35% DMG Bonus` to `Special` and `ExSpecial` attacks only).
     If action has any unconditional bonuses (ex. Miyabi's `BasicAtk` "*Shimotsuki*" provides `60% DMG Bonus` and `30% Ice RES PEN`), they are included as well.  
     
     Rotation actions have NO EFFECT on each other. This means that all passives that rely on previous actions or anomaly triggers are either ignored completely or apply only partially (ex. Ellen's signature weapon ("*Deep Sea Visitor*") passive ("*Lord of Seas*") gives additional `10% CRIT Rate` for 15s only after an enemy has been attacked with a `Dash` attack - this part of the passive is ignored). More about those you can find in each implemented [character]() and [weapon]() individually.
