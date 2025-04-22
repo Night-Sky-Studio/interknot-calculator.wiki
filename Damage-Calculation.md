@@ -3,12 +3,12 @@ Before we start, I need to set some things straight. I **NEVER** claimed, nor am
 
 # Formulas
 At the base of this entire project lays [this document](https://docs.google.com/document/d/e/2PACX-1vSo82Ac3HqdI_G5_BoAqYJToK6LX4FGLPJxjPZEbhMQ-wSyFyxDFl1dr8i5czcCLJmYwxWfsXkCXN6v/pub).
-This document contains the damage and daze formula and how they are being calculated. These formulas are implemented as `GetStandardDamage()`, `GetStandardDaze()` and `GetAnomalyDamage()` functions in the `Calculator` class.
+It contains the damage and daze formula and how they are being calculated. These formulas are implemented as `GetStandardDamage()`, `GetStandardDaze()` and `GetAnomalyDamage()` functions in the `Calculator` class.
 
 # Stats
 All stats are divided into **Conditional** and **Unconditional** stats.
 - **Conditional** stats are stats that require something more complex than adding two numbers together. These include various passives, team buffs, enemy debuffs (resistance shreds), etc. Require thorough character skill-kit research. These cannot be shown on Character Cards in both Enka and Inter-Knot as neither have access to any data about those stats.
-- **Unconditional** stats are stats that can be *calculated on the fly*. These include things like base stats, weapon main and secondary stat, drive disc stats, drive discs 2pc set, etc. These are the stats that both Enka and Inter-Knot can calculate and display.
+- **Unconditional** stats are stats that can be *calculated on the fly*. These include things like base stats, weapon main and secondary stats, drive disc stats, drive discs 2pc set, etc. These are the stats that both Enka and Inter-Knot can calculate and display.
 
 # Preparing the calculation
 Calculator receives the following information when requested a calculation:
@@ -30,13 +30,13 @@ What is **NOT TAKEN** into account:
 - Core Skill level
 - Talents levels
 
-All characters are assumed to be at **Lv. 60** with Core Skill at **Lv. 7** and Talents at **Lv. 12** (in other words - max levels for all respective values).
-All S-rank characters are assumed to be of **Mindscape Level 0** (`M0`), A-rank characters are assumed to be at **Mindscape Level 6** (`M6`), unless stated otherwise.
+All characters are assumed to be at `Lv. 60` with Core Skill at `Lv. 7` and Talents at `Lv. 12` (in other words - max levels for all respective values).
+All S-rank characters are assumed to be at **Mindscape Level 0** (`M0`), A-rank characters are assumed to be at **Mindscape Level 6** (`M6`), unless stated otherwise.
 
 **Mindscape levels other than M0 are not currently supported for S-rank characters AT ALL!**
 
 # Weapons
-All S-rank weapons are assumed to be of **Upgrade Level 1** (`P1`), A-rank weapons are assumed to be at **Upgrade Level 5** (`P5`) with no exceptions.
+All S-rank weapons are assumed to be at **Upgrade Level 1** (`P1`), A-rank weapons are assumed to be at **Upgrade Level 5** (`P5`) with no exceptions.
 
 # Order or calculation
 1)  Agent with base stats initialized
@@ -45,7 +45,7 @@ All S-rank weapons are assumed to be of **Upgrade Level 1** (`P1`), A-rank weapo
     - Drive disc stats
     - Drive disc 2pc set stats
     
-    These stats are the stats shown in the Leaderboard table
+    These stats are the stats shown in the Leaderboard table and Character Cards.
 3)  All conditional stats are collected:
     - Weapon passive
     - Drive Disc 4pc set passive
@@ -188,7 +188,7 @@ Let's calculate the damage dealt by the Miyabi's action - `shimotsuki 3` using t
 
     Formula:
     ```c
-    EnemyDefMultiplier = LevelFactor / (Max(EnemyDef * (1 - PenRatio) - Pen, 0) + LevelFactor);
+    EnemyDefMultiplier = LevelFactor / (Max(EnemyDef * (1 - PenRatio) - Pen, 0) + LevelFactor)
     ```
     - LevelFactor = `953`
     - EnemyDef = `794`
