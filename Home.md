@@ -3,7 +3,7 @@
 This wiki should explain some implementation details if someone would find the calculated values to be confusing to them.
 
 ## Table of contents
-- [Damage calculation](damage-calculation.md)
+- [Damage calculation](Damage-Calculation)
 - [Characters]()
   - [Damage dealers]()
   - [Supports]()
