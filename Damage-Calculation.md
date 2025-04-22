@@ -7,7 +7,7 @@ Before we start I need to set some things straight. I **NEVER** claimed, nor I a
 At the base of this entire project lays [this document](https://docs.google.com/document/d/e/2PACX-1vSo82Ac3HqdI_G5_BoAqYJToK6LX4FGLPJxjPZEbhMQ-wSyFyxDFl1dr8i5czcCLJmYwxWfsXkCXN6v/pub).
 This document contains the damage and daze formula and how they are being calculated. These formulas are implemented as `GetStandardDamage()`, `GetStandardDaze()` and `GetAnomalyDamage()` functions in the `Calculator` class.
 
-All stats are divided into **Conditional** and **unconditional** stats.
+All stats are divided into **Conditional** and **Unconditional** stats.
 - **Conditional** stats are stats that require something more complex than adding two numbers together. These include various passives, team buffs, enemy debuffs (resistance shreds), etc. Require thorough character skill-kit research. These can not be shown on Character Cards in both Enka and Inter-Knot as neither have access to any data about those stats.
 - **unconditional** stats are stats that can be *calculated on the fly*. These include things like base stats, weapon main and secondary stat, drive disc stats, drive discs 2pc set, etc. These are the stats that both Enka and Inter-Knot can calculate and display.
 
