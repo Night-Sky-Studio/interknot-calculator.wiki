@@ -139,3 +139,85 @@ Character `Lv. 60`, Mindscape `Lv. 0`, Core Skill `Lv. 7`, Talents `Lv. 12`
 - Ice DMG Bonus: `30% + 40% + 30% = 100%`
 
 These stats are then used to calculate the damage (daze for stun agents) values.
+
+# Example calculation
+Let's calculate the damage dealt by the Miyabi's action - `shimotsuki 3` using the stats from the above.
+## Skill data
+- Damage scale: `4282.8%`
+- Daze scale: `567%`
+- Affixes:
+    - DMG Bonus: `60%`
+    - Ice RES PEN: `30%`
+- Tag DMG Bonus: `none`
+- Ability Passive: `none`
+
+## Calculating the damage
+- Base DMG Attacker
+
+    Formula:
+    ```c
+    BaseDmgAttacker = SkillDmgScale * Atk
+    ```
+    - SkillDmgScale = `4282.8%`
+
+    Result: `42.828 * 2666.97 = 114220.99116`
+- Base DMG Target
+
+    Formula: 
+    ```c
+    BaseDmgTarget = 1 + AgentElementalDmgBonus + AgentDmgBonus + TagElementalDmgBonus + TagDmgBonus + SkillElementalDmgBonus + SkillDmgBonus
+    ```
+
+    - AgentElementalDmgBonus = Ice DMG Bonus = `100%`
+    - SkillDmgBonus = DMG Bonus = `60%` 
+
+    Result: `1 + 1 + 0 + 0 + 0 + 0 + 0.6 = 2.6`
+- Crit Multiplier
+    Formula:
+    ```c
+    CritMultiplier = 1 + (CritRate + TagCritRateBonus) * (CritDamage + TagCritDamageBonus)
+    ```
+
+    - CritRate = `85%`
+    - CritDamage = `242%`
+
+    Result: `1 + 0.85 * (2.42) = 3.057`
+- Enemy Defense Multiplier
+    
+    Enemy: Notorious Dullahan `Lv. 70`
+
+    Formula:
+    ```c
+    EnemyDefMultiplier = LevelFactor / (Max(EnemyDef * (1 - PenRatio) - Pen, 0) + LevelFactor);
+    ```
+    - LevelFactor = `953`
+    - EnemyDef = `794`
+    - Pen = `9`
+
+    Result: `794 / (Max(794 * (1 - 0) - 9) + 953) = 0.45684695051783658`
+- RES Multiplier
+    Formula:
+    ```c
+    ResMultiplier = 1 + ElementalResPen + ResPen + TagElementalResPen + TagResPen + SkillElementalResPen + SkillResPen
+    ```
+
+    - SkillElementalResPen = Ice RES PEN = `30%`
+
+    Result: `1 + 0 + 0 + 0 + 0 + 0.3 = 1.3`
+
+- Final Damage
+    Formula:
+    ```c
+    FinalDmg = BaseDmgAttacker * BaseDmgTarget * CritMultiplier * EnemyDefMultiplier * ResMultiplier * DamageTakenMultiplier * StunMultiplier
+    ```
+    - DamageTakenMultiplier = `1`
+    - StunMultiplier = `1.5` (burst rotation on stunned enemy)
+
+    Result: `114220.99116 * 2.6 * 3.057 * 0.45684695051783658 * 1.3 = 808760.72487024`
+
+Which corresponds with the number from the calculator:
+![Example Damage Calculation](ExampleDmg.png)
+
+## What if the calculator is wrong?
+Open an issue on [GitHub](https://github.com/Night-Sky-Studio/interknot-calculator/issues/new/choose) and provide exactly how, where it's incorrect and how it needs to be corrected. The formula is here, you now know now it works.
+I am not a *theory-crafter*, never was, never gonna be, so if I missed something, please let me know and I will try to fix it as soon as possible.
