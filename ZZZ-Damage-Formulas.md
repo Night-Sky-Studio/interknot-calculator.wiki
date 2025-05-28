@@ -1,5 +1,3 @@
-# ZZZ Damage Formulas
-
 *Converted to Markdown from [original document](https://docs.google.com/document/d/e/2PACX-1vSB_gaua-DY-JlsGt1-CpI5Ik3jiCeSmBfQKQdpx1dX2o0ZH9DJ0hbeWdIK05uUc_eyu4yLfHSt2AaD/pub).*
 
 Thanks to Arkkus for document setup inspiration and the [DMG Calculation Sheet](https://www.google.com/url?q=https://docs.google.com/spreadsheets/d/1fwUFsqUCoEeyfXQPv39rXSaQVwUwb09gNUarNbfVUWA/edit&sa=D&source=editors&ust=1748383268663746&usg=AOvVaw3C_6uSKUP6AMWMtYmHhOrV).
