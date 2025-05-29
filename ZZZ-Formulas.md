@@ -90,7 +90,7 @@ Only relevant DMG% bonuses should be included, as certain DMG% bonuses only appl
 
 ### Crit Modifier
 
-The Crit modifier is given by the following equation if the attack inflicts a critical hit. If the attack does not inflict a critical hit, the modifier is 1.
+The Crit modifier is given by the following equation if the attack inflicts a critical hit. **If the attack does not inflict a critical hit, the modifier is 1.**
 
 ```math
 Crit\ Mod = 1 + Crit\ Damage
@@ -139,7 +139,7 @@ DEF\ Mod = \frac{Level\ Coefficient}{Level\ Coefficient + Effective\ DEF}
 ```
 
 Where:
--   Level Coefficient is based on the Level of the Attacker, and can be found in the [Simple DMG Calculation Sheet](https://www.google.com/url?q=https://docs.google.com/spreadsheets/d/1fwUFsqUCoEeyfXQPv39rXSaQVwUwb09gNUarNbfVUWA/edit&sa=D&source=editors&ust=1748383268594175&usg=AOvVaw2L4AzOwssobMpualA5abR0)
+-   Level Coefficient is based on the Level of the **Attacker**, and can be found in the [Simple DMG Calculation Sheet](https://www.google.com/url?q=https://docs.google.com/spreadsheets/d/1fwUFsqUCoEeyfXQPv39rXSaQVwUwb09gNUarNbfVUWA/edit&sa=D&source=editors&ust=1748383268594175&usg=AOvVaw2L4AzOwssobMpualA5abR0)
 -   Target Base DEF varies based on the enemy in question that is attacked
 -   DEF% and Flat DEF are any % and Flat buffs to DEF on the target
 -   DEF Reduction% is the sum of Defense Reduction% applied to the attacked target
@@ -147,7 +147,7 @@ Where:
 -   PEN Ratio% is the sum of PEN Ratio on the attacker
 -   Flat PEN is the total amount of PEN on the attacker
 
-Effective DEF can not go below 0, resulting in a DEF multiplier of 1.
+**Effective DEF can not go below 0, resulting in a DEF multiplier of 1.**
 
 ### Stun Modifier
 
@@ -173,7 +173,7 @@ Where:
 
 Damage Reduction is present in certain Agent attacks such as Piper (EX) Skill and Mindscapes like Zhu Yuan M2.
 
-There are currently no Agents with DMG Taken increasing effects, despite the wording on certain abilities such as Zhu Yuan’s M2, which instead provides a normal DMG Bonus% effect.
+There are currently **no Agents with DMG Taken increasing effects**, despite the wording on certain abilities such as Zhu Yuan’s M2, which instead provides a normal DMG Bonus% effect.
 
 ## Distance
 
@@ -203,10 +203,10 @@ Some notes about Attribute Anomalies:
 
 -   Unless stated otherwise, Anomaly damage cannot critically hit
 -   Stats used for calculating Anomaly damage are proportional to the amount of the Anomaly Buildup contributed by each Agent that helped apply the triggering Anomaly. This means if Burnice applies 80% of a Fire Anomaly and Lucy the remaining 20% the Anomaly will use 80% of Burnice’s stats and 20% of Lucy’s when calculating damage
--   Anomalies use Agent stats at the moment the Buildup they contribute is accumulated. Not their current stats when the Anomaly is triggered, this allows buffs that were present when the Buildup was accumulated but not when the Anomaly triggers to still affect the resulting damage
+-   **Anomalies use Agent stats at the moment the Buildup they contribute is accumulated.** Not their current stats when the Anomaly is triggered, this allows buffs that were present when the Buildup was accumulated but not when the Anomaly triggers to still affect the resulting damage
 -   Buildup contributed by Bangboos does not affect the resulting Anomaly damage. If a Bangboo contributes 50% of an Anomaly, and a single Agent provides the remaining 50%, the Anomaly will calculate damage using 100% of that Agent’s stats
 
--   However, if a Bangboo fills 100% of the Anomaly Gauge, then an Agent trigger the Anomaly, the resulting Anomaly will do 0 damage
+    -   However, if a Bangboo fills 100% of the Anomaly Gauge, then an Agent trigger the Anomaly, the resulting Anomaly will do 0 damage
 
 -   There is a 3 second cooldown per enemy for triggering the same Attribute Anomaly per enemy. When triggering Disorder, a global 3 second cooldown is applied for all Attributes for that enemy.
 -   Using an Ultimate resets this cooldown
@@ -215,17 +215,17 @@ Some notes about Attribute Anomalies:
 
 The Base Damage and behavior of Attribute Anomalies are different based on the type of Anomaly that is applied.
 
-### Fire
+### 🔥 Fire
 
-Fire Anomalies inflict Burn, which deals continuous Fire DMG to the afflicted target using the following equation:
+Fire Anomalies inflict **Burn**, which deals continuous Fire DMG to the afflicted target using the following equation:
 
 ```math
 Burn\ Base\ DMG = 50\% \times ATK
 ```
 
-By default, a single Burn application lasts for 10 seconds and deals damage once every 0.5 seconds. In addition, enemies belonging to the Organic group will be interrupted when inflicted with Burn.
+By default, **a single Burn application lasts for 10 seconds and deals damage once every 0.5 seconds**. In addition, enemies belonging to the Organic group will be interrupted when inflicted with Burn.
 
-### Electric
+### ⚡ Electric
 
 Electric Anomalies inflict Shock, which deal Electric DMG to the afflicted target when they are attacked using the following equation:
 
@@ -235,9 +235,10 @@ Shock\ Base\ DMG = 125\% \times ATK
 
 By default, a single Shock application lasts for 10 seconds and can inflict damage up to 1 time every second. In addition, enemies belonging to the Machine group will be interrupted when inflicted with Shock.
 
-### Ice
+### 🧊 Ice
 
-Ice Anomalies inflict Freeze and Shatter. Upon inflicting Shatter, Ice DMG is dealt to the afflicted target using the following equation:
+Ice Anomalies inflict **Freeze**, **Shatter**, and **Frostbite**. Upon inflicting Shatter, Ice DMG is dealt to the afflicted target using the following equation:
+
 
 ```math
 Shatter\ Base\ DMG = 500\% \times ATK
@@ -245,12 +246,12 @@ Shatter\ Base\ DMG = 500\% \times ATK
 
 The duration of Freeze is dependent on the enemy it is inflicted upon. Against Common enemies this is usually up to 3.5 seconds, while most Elites and Bosses can be Frozen for up to 2.5 seconds.
 
-By default, Shatter inflicts damage 1 time, and Frostbite lasts for 10 seconds and increases Crit Damage taken by 10%. This Crit Damage bonus is additive with regular Crit Damage.
+By default, **Shatter inflicts damage 1 time**, and **Frostbite lasts for 10 seconds and increases Crit Damage taken by 10%**. This Crit Damage bonus is additive with regular Crit Damage.
 
 
-### Frost
+### ❄️ Frost
 
-Frost Anomalies inflict Freeze, Shatter, and Frostbite. Upon inflicting Shatter, Ice DMG is dealt to the afflicted target using the following equation:
+Frost Anomalies inflict **Freeze**, **Shatter**, and **Frostbite**. Upon inflicting Shatter, Ice DMG is dealt to the afflicted target using the following equation:
 
 ```math
 Shatter\ Base\ DMG = 500\% \times ATK
@@ -258,34 +259,34 @@ Shatter\ Base\ DMG = 500\% \times ATK
 
 The duration of Freeze is dependent on the enemy it is inflicted upon. Against Common enemies this is usually up to 3.5 seconds, while most Elites and Bosses can be Frozen for up to 2.5 seconds.
 
-Frost Anomaly Shatter inflicts damage 1 time, and Frostbite lasts for 20 seconds and increases Crit Damage taken by 10%. This Crit Damage bonus is additive with regular Crit Damage.
+Frost Anomaly **Shatter inflicts damage 1 time**, and **Frostbite lasts for 20 seconds and increases Crit Damage taken by 10%**. This Crit Damage bonus is additive with regular Crit Damage.
 
-### Physical
+### ⚔️ Physical
 
-Physical Anomalies inflict Assault, and Flinch. Upon inflicting Assault, Pysical DMG is dealt to the afflicted target using the following equation:
+Physical Anomalies inflict **Assault**, and **Flinch**. Upon inflicting Assault, Physical DMG is dealt to the afflicted target using the following equation:
 
 ```math
 Assault\ Base\ DMG = 713\% \times ATK
 ```
 
-By default, a single Assault application deals damage 1 time, and Flinch lasts for 10 seconds and increases enemy Daze Taken by 7.5%.
+By default, **a single Assault application deals damage 1 time**, and **Flinch lasts for 10 seconds and increases enemy Daze Taken by 7.5%**.
 
-### Ether
+### 🫧 Ether
 
-Ether Anomalies inflict Corruption, which deal Ether DMG to the afflicted target when they are attacked using the following equation:
+Ether Anomalies inflict **Corruption**, which deal Ether DMG to the afflicted target when they are attacked using the following equation:
 
 ```math
 Corruption\ Base\ DMG = 62.5\% \times ATK
 ```
 
-By default, a single application of Corruption lasts for 10 seconds and can inflict damage up to 1 time every 0.5 seconds. In addition, enemies belonging to the Ethereal group will be interrupted when inflicted with Shock.
+By default, **a single application of Corruption lasts for 10 seconds and can inflict damage up to 1 time every 0.5 seconds**. In addition, enemies belonging to the Ethereal group will be interrupted when inflicted with Shock.
 
 ### Disorder Base DMG
 
-Disorder occurs when an Attribute Anomaly of a different Attribute is used to overwrite an existing Anomaly on an enemy. Disorder Base DMG is based on the Attribute of the Anomaly that is removed, and the stats used for calculation are the same ones used for the Anomaly that is removed (snapshotting the same way the initial Anomaly did).
+Disorder occurs when an Attribute Anomaly of a different Attribute is used to overwrite an existing Anomaly on an enemy. Disorder Base DMG is based on the **Attribute of the Anomaly that is removed**, and **the stats used for calculation are the same ones used for the Anomaly that is removed** (snapshotting the same way the initial Anomaly did).
 
--   When overwriting an Anomaly of the same Attribute, Disorder will not be triggered but the original Anomaly will be removed
--   Enemy stats are not snapshot from the original Anomaly, meaning if Enemy DEF or other attributes are lowered after the original Anomaly the current stats will be used for damage calculation
+-   When overwriting an Anomaly of the same Attribute, Disorder will **not** be triggered but the original Anomaly will be removed
+-   Enemy stats are **not** snapshot from the original Anomaly, meaning if Enemy DEF or other attributes are lowered after the original Anomaly the current stats will be used for damage calculation
 
 Just like regular Anomalies, the Base DMG of Disorders are based on the Attribute of the Anomaly that is removed.
 
@@ -329,7 +330,7 @@ Where $t$ is the duration remaining of the original Anomaly that is removed in s
 
 #### Anomaly% Mod
 
-Anomaly DMG% Modifier is separate from the regular DMG% Modifier, stacking multiplicatively with regular DMG%.
+**Anomaly DMG% Modifier is separate from the regular DMG% Modifier**, stacking multiplicatively with regular DMG%.
 
 ```math
 Anomaly\%\ Mod = 1 + \sum{Anomaly\ DMG\%}
@@ -341,7 +342,7 @@ Note that not all Anomaly DMG% modifiers will affect Disorder. An example would 
 
 #### AP Bonus
 
-The AP bonus is a modifier based on the Anomaly Proficiency stat of the Agent(s):
+The AP bonus is a modifier based on the **Anomaly Proficiency** stat of the Agent(s):
 
 ```math
 AP\ Bonus = \frac{AP}{100}
@@ -359,7 +360,7 @@ See the [Simple DMG Calculation sheet](https://www.google.com/url?q=https://docs
 
 ## Anomaly Buildup
 
-Anomaly Buildup is the rate that Agents fill the Anomaly Bar of enemies. This is primarily influenced by an ability’s Base Buildup and the Agent’s Anomaly Mastery stat. Every Attribute accumulates Buildup separately. For example, this allows 2 Fire Agents to contribute to the same Fire Anomaly, but it will not affect the Buildup of an Ice anomaly application that would be happening simultaneously.
+Anomaly Buildup is the rate that Agents fill the Anomaly Bar of enemies. This is primarily influenced by an ability’s **Base Buildup** and the Agent’s **Anomaly Mastery** stat. Every Attribute accumulates Buildup separately. For example, this allows 2 Fire Agents to contribute to the same Fire Anomaly, but it will not affect the Buildup of an Ice anomaly application that would be happening simultaneously.
 
 -   Physical Buildup can only be accumulated by Physical Agents, Physical attacks by Agents of other attributes will not contribute any Buildup
 
