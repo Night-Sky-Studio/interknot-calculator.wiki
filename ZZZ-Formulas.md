@@ -247,6 +247,19 @@ The duration of Freeze is dependent on the enemy it is inflicted upon. Against C
 
 By default, Shatter inflicts damage 1 time, and Frostbite lasts for 10 seconds and increases Crit Damage taken by 10%. This Crit Damage bonus is additive with regular Crit Damage.
 
+
+### Frost
+
+Frost Anomalies inflict Freeze, Shatter, and Frostbite. Upon inflicting Shatter, Ice DMG is dealt to the afflicted target using the following equation:
+
+```math
+Shatter\ Base\ DMG = 500\% \times ATK
+```
+
+The duration of Freeze is dependent on the enemy it is inflicted upon. Against Common enemies this is usually up to 3.5 seconds, while most Elites and Bosses can be Frozen for up to 2.5 seconds.
+
+Frost Anomaly Shatter inflicts damage 1 time, and Frostbite lasts for 20 seconds and increases Crit Damage taken by 10%. This Crit Damage bonus is additive with regular Crit Damage.
+
 ### Physical
 
 Physical Anomalies inflict Assault, and Flinch. Upon inflicting Assault, Pysical DMG is dealt to the afflicted target using the following equation:
